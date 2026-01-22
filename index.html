@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Calendar</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="layout">
+    <!-- MAIN CALENDAR -->
+    <div class="app">
+
+      <!-- HEADER -->
+      <header class="header">
+        <!-- Row 1 -->
+        <div class="header-row header-top">
+          <div class="brand">
+            <img src="logo.jpg" class="logo" alt="Logo" />
+            <div>
+              <div class="brand-title">CYBER50</div>
+              <div class="brand-sub">Calendar</div>
+            </div>
+          </div>
+
+          <div class="center-title">
+            <h1 id="monthTitle">Month Year</h1>
+            <div id="todayFull" class="sub">Full date goes here</div>
+          </div>
+
+          <div class="navs">
+            <button id="prevYearBtn" class="nav-btn" title="Previous year">«</button>
+            <button id="prevBtn" class="nav-btn" title="Previous month">◀</button>
+            <button id="nextBtn" class="nav-btn" title="Next month">▶</button>
+            <button id="nextYearBtn" class="nav-btn" title="Next year">»</button>
+          </div>
+        </div>
+
+        <!-- Row 2 -->
+        <div class="header-row header-tools">
+          <div class="tool-group">
+            <label class="tool-label">Go to date</label>
+            <input id="gotoDate" type="date" class="tool-input">
+            <button id="gotoBtn" class="tool-btn">Go</button>
+          </div>
+
+          <div class="tool-group">
+            <label class="tool-label">Search events</label>
+            <input id="searchBox" type="text" class="tool-input" placeholder="e.g., meeting">
+            <button id="searchBtn" class="tool-btn">Find</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="weekdays">
+        <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+      </div>
+
+      <div id="calendar" class="grid"></div>
+
+      <footer class="hint">
+        Click a day to view / add events. Saved automatically.
+      </footer>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="side-card">
+        <div class="side-head">
+          <div class="side-title">This Week</div>
+          <div class="side-sub">Upcoming in the next 7 days</div>
+        </div>
+        <div id="weekList" class="week-list"></div>
+      </div>
+
+      <div class="side-card mini">
+        <div class="side-head">
+          <div class="side-title">Quick Tips</div>
+        </div>
+        <div class="mini-text">
+          • Add time + title, then save.<br/>
+          • Edit anytime from the same day popup.<br/>
+          • Countdown refreshes every minute.
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- MODAL -->
+  <div id="modalOverlay" class="overlay hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div id="modalDate" class="modal-title">Date</div>
+          <div id="modalDateSub" class="modal-sub">Full date</div>
+        </div>
+        <button id="closeModal" class="icon-btn" title="Close">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="section-title">Events</div>
+        <div id="eventsList" class="events-list"></div>
+
+        <div class="add-box">
+          <input id="eventTime" class="input time" type="time" />
+          <input id="eventInput" class="input" type="text" placeholder="Event title (e.g., Client meeting)" />
+          <button id="saveEventBtn" class="primary-btn">Add</button>
+          <button id="cancelEditBtn" class="ghost-btn hidden">Cancel</button>
+        </div>
+
+        <div class="small-note">
+          Tip: Click <b>Edit</b>, update it, then press <b>Save</b>.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
